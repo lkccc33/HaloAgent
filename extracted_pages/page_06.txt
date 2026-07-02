@@ -1,0 +1,87 @@
+Aitchison center also shows that materials in Cluster 5
+consistently occupy a characteristic chemical composition
+region: a higher anion fraction, a moderate Li+ fraction, and a
+controlled total amount of framework cations (Figure 4g and
+Figure S10). This stoichiometry could structurally favor a
+larger bottleneck radius for ion migration and enhance the
+connectivity of the 3D diffusion pathways.39,40
+To translate the high-performance materials into actionable
+design principles, AutoSEE performs quantitative statistical
+analysis at the elemental level. It calculates the frequency of
+each chemical element within each cluster and in the global
+data set, using the frequency difference (Δfreq) to quantify the
+enrichment or depletion of each element in high-performance
+materials, thereby revealing the elemental signature. The
+resulting map shows a strong enrichment of framework ions
+such as Ta, Al, Ga, and O in Cluster 5 (Δfreq ≥0.15) (Figure
+5). Critically, these preferentially selected cations and anions
+all possess high charge density, providing element-level
+evidence for the principle that a high charge density favors
+an amorphous structure and facilitates high ionic conductivity
+for halide SEs.
+For validating and extending this design principle for halide
+SEs revealed by AutoSEE, we experimentally verify the
+unexplored chemical space of halide SEs. We note that
+boron (B) is not enriched in Cluster 5 as B has rarely been
+investigated as a doping element for halide SEs, whereas B
+similarly possesses the key characteristic of high charge density
+and is expected to form amorphous, highly conductive halide
+SEs. We thus combined the B element with the Ta element
+enriched in Cluster 5, to design and synthesize a novel halide
+SE LiTaB0.32O0.98Cl5 (LiTaBOCl) (Note S4). The X-ray
+diffraction (XRD) pattern of LiTaBOCl shows no Bragg peaks
+of crystals, indicating that the material possesses an amorphous
+structure (Figure S11). According to the electrochemical
+impedance spectroscopy, the LiTaBOCl material has a high
+ionic conductivity of 7.82 mS cm−1 at 30 °C (Figure S12),
+which surpasses the LiTaO0.5Cl5 (LiTaOCl) baseline system
+(6.62 mS cm−1). The high ionic conductivity of LiTaBOCl
+originates from the synergy between the synthesis and
+composition. Nonequilibrium ball-milling introduces structural
+disorder, while cations with high charge density (Ta5+, B3+) act
+as network formers to kinetically stabilize the amorphous
+phase. This unique framework prevents recrystallization and
+facilitates rapid Li-ion transport. To validate the general-
+izability of the AutoSEE-distilled “charge density rule”, we
+further explored the chemical space by incorporating B, Si, Sn,
+and Zr as comparative controls. Experimental results show that
+substituting Ta5+ with the low-charge-density cations, such as
+Sn4+ (LiTaSnOCl) or Zr4+ (LiTaZrOCl), leads to a significant
+decrease in ionic conductivity to 4.72 mS cm−1 and 2.32 mS
+cm−1, respectively. Conversely, incorporating high-charge-
+density Si4+ (LiTaSiOCl) yields a superior conductivity of
+7.67 mS cm−1. The clear performance trend (LiTaBOCl >
+LiTaSiOCl > LiTaOCl > LiTaSnOCl > LiTaZrOCl) strictly
+correlates with the decreasing average cation charge density of
+the framework. These comparative analyses explicitly demon-
+strate that high ionic conductivity is not merely a “Ta effect”
+but is governed by the ρ+. This structure and ionic conductivity
+provide strong experimental support for the data-driven design
+paradigm and demonstrate the universality and effectiveness of
+the high-charge-density strategy in developing novel electrolyte
+systems. Notably, the reliability of this strategy remains
+consistent across variations in the literature corpus size and
+composition (Note S6). Together, this data-driven framework
+decodes Cluster 5 from a simple statistical label into a
+reproducible, unified design paradigm that integrates chemical
+composition, crystal structure, and ion dynamics.
+In conclusion, we have developed and validated an LLM-
+driven autonomous research agent AutoSEE that transforms
+raw solid-battery literature into actionable knowledge for SEs.
+By overcoming the traditional bottleneck of manual chemistry
+and materials data analysis, AutoSEE autonomously unveils a
+design principle for high-performance halide SEs. This agent-
+generated principle indicates that nonequilibrium synthesis,
+definitive compositional features like high charge density, and
+amorphous phase content provides a guide for rational
+materials design. More broadly, AutoSEE represents an
+advancement in scientific methodology, showcasing a critical
+Figure 5. Elemental enrichment analysis for SE material design. Deviation of elemental frequencies in Cluster 5 relative to the global data set, where
+the element frequency is calculated by normalizing the element count to the maximum element count within the cluster. Red areas indicate that
+elements are enriched in the cluster, blue areas indicate absence, and the color intensity corresponds to frequency difference.
+ACS Energy Letters
+http://pubs.acs.org/journal/aelccp
+Letter
+https://doi.org/10.1021/acsenergylett.6c00020
+ACS Energy Lett. 2026, 11, 3369−3376
+3374

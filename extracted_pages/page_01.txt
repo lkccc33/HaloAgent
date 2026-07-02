@@ -1,0 +1,94 @@
+AutoSEE: An Artificial Intelligence Agent for Automated Solid
+Electrolyte Exploration
+Feifei Luo, Deyuan Li, Zhenyi Lin, Qilong Wang,* and Chunpeng Yang*
+Cite This: ACS Energy Lett. 2026, 11, 3369−3376
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: To address the challenge of complex chemical spaces in solid-state battery
+research, we develop a research agent for automated solid electrolyte exploration, AutoSEE,
+which enables efficient end-to-end research, autonomously revealing design principles for high-
+performance solid electrolytes. By leveraging GPT-4o as a central controller, AutoSEE
+orchestrates specialized tools such as literature screening, text mining, and machine learning to
+construct specialized data sets and distill principles. Taking halide solid electrolytes as an
+example, AutoSEE processes 226 relevant articles with an average precision of 93.4% within 5
+min and employs unsupervised clustering to autonomously distill a critical design principle that
+halide solid electrolytes featuring high charge density favor an amorphous phase and high ionic
+conductivity. Guided by this principle, we found an unexplored electrolyte LiTaB0.32O0.98Cl5,
+which possesses a high ionic conductivity (7.82 mS cm−1), experimentally validating the agent-
+distilled rule. AutoSEE showcases a paradigm shift from simple data retrieval to agentic
+knowledge exploration.
+L
+ithium-ion batteries are widely used in portable electronic
+devices and electric vehicles, but the safety hazards posed
+by the flammable liquid electrolytes and limitations in energy
+density impede their further development.1 By using nonflam-
+mable solid electrolytes (SEs), all-solid-state batteries are
+expected to be the next-generation batteries.2,3 This has driven
+intense research on various SEs for superior ionic conductivity,
+high electrochemical stability, and robust operational dura-
+bility.4,5 With a wide spectrum of potential candidate SEs
+(such as polymers, oxides, sulfides, and halides) and
+complicated ion transport mechanisms in SEs, it remains
+inconclusive which class of SEs offers the most viable solution
+for practical application.6,7 However, conventional materials
+discovery still depends on trial-and-error experimentation,
+which is labor-intensive and time-consuming.8−10 In the era of
+information overload, human’s limited accumulation of
+experience and domain insight struggle to parse complex,
+nonlinear coupling effects between composition, structure, and
+performance, thereby obscuring actionable design rules and
+slowing the pace of materials discovery.11,12
+Recently, artificial intelligence (AI), particularly large
+language models (LLMs), present a unprecedented oppor-
+tunity to accelerate this process.13−16 Researchers are actively
+exploring integrating AI systems, especially LLMs, as an
+intelligent research assistant, leveraging their sophisticated
+reasoning and language comprehension to orchestrate
+specialized databases,17,18 predictive models,19,20 and gener-
+ative tools to execute complex tasks ranging from performance
+prediction to inverse design.21 However, existing LLM
+applications still encounter challenges due to insufficient
+domain knowledge depth when parsing the highly specialized
+chemical semantics and cross-scale coupling effects prevalent
+in energy chemistry.22,23 Furthermore, despite the capacity of
+current advanced LLM workflows to integrate tools and
+execute complex tasks, they remain fundamentally segmented
+rather than autonomous and closed loop in nature. These
+systems frequently require substantial human intervention in
+critical stages, such as knowledge distillation, model prediction,
+and experimental guidance, lacking the decision-making
+capacity to autonomously extract information, formulate
+verifiable hypotheses, and guide end-to-end experimentation
+from the unstructured literature. The core bottleneck faced by
+domain experts is not merely information retrieval but an
+intelligent workflow capable of autonomous scientific discov-
+ery.14,24,25
+Herein, we build a research agent, Automated Solid
+Electrolyte Explorer (AutoSEE) to perform end-to-end SE
+research and distill the design paradigm for high-performance
+SEs. Taking halide SEs as an example, requiring only initial
+input of literature and requirements (prompts) from human
+researchers, AutoSEE efficiently processes 226 primary articles
+within 5 min, generates a high-fidelity data set, and
+autonomously unveils a design principle for halide SEs.
+Specifically, AutoSEE independently finds that nonequilibrium
+Received:
+January 4, 2026
+Revised:
+February 25, 2026
+Accepted:
+March 26, 2026
+Published: April 2, 2026
+Letter
+http://pubs.acs.org/journal/aelccp
+© 2026 American Chemical Society
+3369
+https://doi.org/10.1021/acsenergylett.6c00020
+ACS Energy Lett. 2026, 11, 3369−3376
+Downloaded via HONG KONG POLYTECHNIC UNIV on June 25, 2026 at 12:49:27 (UTC).
+See https://pubs.acs.org/sharingguidelines for options on how to legitimately share published articles.

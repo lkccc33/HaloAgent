@@ -1,0 +1,89 @@
+accuracy of crystal properties with machine learning. Nat. Commun.
+2025, 16 (1), 1210.
+(20) Kang, Y.; Kim, J. ChatMOF: an artificial intelligence system for
+predicting and generating metal-organic frameworks using large
+language models. Nat. Commun. 2024, 15 (1), 4705.
+(21) Zheng, Z.; Alawadhi, A. H.; Chheda, S.; Neumann, S. E.;
+Rampal, N.; Liu, S.; Nguyen, H. L.; Lin, Y.-h.; Rong, Z.; Siepmann, J.
+I.; et al. Shaping the water-harvesting behavior of metal−organic
+frameworks aided by fine-tuned GPT models. J. Am. Chem. Soc. 2023,
+145 (51), 28284−28295.
+(22) Liu, Y.; Yang, Z.; Yu, Z.; Liu, Z.; Liu, D.; Lin, H.; Li, M.; Ma, S.;
+Avdeev, M.; Shi, S. Generative artificial intelligence and its
+applications in materials science: Current situation and future
+perspectives. J. Materiomics. 2023, 9 (4), 798−816.
+(23) Liu, H.; Yin, H.; Luo, Z.; Wang, X. Integrating chemistry
+knowledge in large language models via prompt engineering. Synth.
+Syst. Biotechnol. 2025, 10 (1), 23−38.
+(24) Dai, T.; Vijayakrishnan, S.; Szczypiński, F. T.; Ayme, J.-F.;
+Simaei, E.; Fellowes, T.; Clowes, R.; Kotopanov, L.; Shields, C. E.;
+Zhou, Z.; et al. Autonomous mobile robots for exploratory synthetic
+chemistry. Nature 2024, 635 (8040), 890−897.
+(25) Song, T.; Luo, M.; Zhang, X.; Chen, L.; Huang, Y.; Cao, J.;
+Zhu, Q.; Liu, D.; Zhang, B.; Zou, G.; et al. A multiagent-driven
+robotic ai chemist enabling autonomous chemical research on
+demand. J. Am. Chem. Soc. 2025, 147 (15), 12534−12545.
+(26) Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; Karpukhin, V.;
+Goyal, N.; Küttler, H.; Lewis, M.; Yih, W.-t.; Rocktäschel, T.
+Retrieval-augmented generation for knowledge-intensive NLP tasks.
+Adv. Neural Inf. Process. Syst. 2020, 33, 9459−9474.
+(27) Zhang, S.; Zhao, F.; Chang, L.-Y.; Chuang, Y.-C.; Zhang, Z.;
+Zhu, Y.; Hao, X.; Fu, J.; Chen, J.; Luo, J.; et al. Amorphous oxyhalide
+matters for achieving lithium superionic conduction. J. Am. Chem. Soc.
+2024, 146 (5), 2977−2985.
+(28) Zeng, L.; Liang, H.; Wang, Y.; Ying, X.; Qiu, B.; Pan, J.; Zhang,
+Y.; Wen, W.; Wang, X.; Gu, Q.; et al. Quenching-induced lattice
+modifications endowing Li-rich layered cathodes with ultralow voltage
+decay and long life. Energy Environ. Sci. 2025, 18 (1), 284−299.
+(29) Zhang, S.; Zhao, F.; Chen, J.; Fu, J.; Luo, J.; Alahakoon, S. H.;
+Chang, L.-Y.; Feng, R.; Shakouri, M.; Liang, J.; et al. A family of
+oxychloride amorphous solid electrolytes for long-cycling all-solid-
+state lithium batteries. Nat. Commun. 2023, 14 (1), 3780.
+(30) Li, F.; Cheng, X.; Lu, G.; Yin, Y.-C.; Wu, Y.-C.; Pan, R.; Luo, J.-
+D.; Huang, F.; Feng, L.-Z.; Lu, L.-L.; et al. Amorphous chloride solid
+electrolytes with high Li-ion conductivity for stable cycling of all-solid-
+state high-nickel cathodes. J. Am. Chem. Soc. 2023, 145 (50), 27774−
+27787.
+(31) Li, X.; Xu, Y.; Zhao, C.; Wu, D.; Wang, L.; Zheng, M.; Han, X.;
+Zhang, S.; Yue, J.; Xiao, B.; et al. The Universal Super Cation-
+Conductivity in Multiple-cation Mixed Chloride Solid-State Electro-
+lytes. Angew. Chem. 2023, 135 (48), No. e202306433.
+(32) Culver, S. P.; Squires, A. G.; Minafra, N.; Armstrong, C. W.;
+Krauskopf, T.; Bocher, F.; Li, C.; Morgan, B. J.; Zeier, W. G. Evidence
+for a solid-electrolyte inductive effect in the superionic conductor
+Li10Ge1−xSn xP2S12. J. Am. Chem. Soc. 2020, 142 (50), 21210−21219.
+(33) Ou, J.; Senevirathna, I.; Tatagari, V.; Saleem, A.; Segre, C.;
+Shaw, L. Boosting the ionic conductivity of amorphous oxychloride
+solid electrolytes via different degrees of amorphization. Adv. Energy
+Mater. 2025, 5 (8), 500088.
+(34) Lee, B.; Jun, K.; Ouyang, B.; Ceder, G. Weak correlation
+between the polyanion environment and ionic conductivity in
+amorphous Li−P−S superionic conductors. Chem. Mater. 2023, 35
+(3), 891−899.
+(35) Sun, G.; Lou, C.; Yi, B.; Jia, W.; Wei, Z.; Yao, S.; Lu, Z.; Chen,
+G.; Shen, Z.; Tang, M.; et al. Electrochemically induced crystalline-to-
+amorphization transformation in sodium samarium silicate solid
+electrolyte for long-lasting sodium metal batteries. Nat. Commun.
+2023, 14 (1), 6501.
+(36) Krauskopf, T.; Pompe, C.; Kraft, M. A.; Zeier, W. G. Influence
+of Lattice Dynamics on Na+ Transport in the Solid Electrolyte
+Na3PS4−xSex. Chem. Mater. 2017, 29 (20), 8859−8869.
+(37) Ding, J.; Gupta, M. K.; Rosenbach, C.; Lin, H.-M.; Osti, N. C.;
+Abernathy, D. L.; Zeier, W. G.; Delaire, O. Liquid-like dynamics in a
+solid-state lithium electrolyte. Nat. Phys. 2025, 21 (1), 118−125.
+(38) Gupta, M.; Goel, P.; Mittal, R.; Choudhury, N.; Chaplot, S.
+Phonon instability and mechanism of superionic conduction in Li2O.
+Phys. Rev. B Condens. Matter 2012, 85 (18), 184304.
+(39) Li, F.; Cheng, X.; Lu, L.-L.; Yin, Y.-C.; Luo, J.-D.; Lu, G.; Meng,
+Y.-F.; Mo, H.; Tian, T.; Yang, J.-T.; et al. Stable all-solid-state lithium
+metal batteries enabled by machine learning simulation designed
+halide electrolytes. Nano Lett. 2022, 22 (6), 2461−2469.
+(40) Schlem, R.; Bernges, T.; Li, C.; Kraft, M. A.; Minafra, N.; Zeier,
+W. G. Lattice dynamical approach for finding the lithium superionic
+conductor Li3ErI6. ACS Appl. Energy Mater. 2020, 3 (4), 3684−3691.
+ACS Energy Letters
+http://pubs.acs.org/journal/aelccp
+Letter
+https://doi.org/10.1021/acsenergylett.6c00020
+ACS Energy Lett. 2026, 11, 3369−3376
+3376

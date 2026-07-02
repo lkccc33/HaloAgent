@@ -1,0 +1,47 @@
+provided further quantitative support, confirming that Cluster
+5 is the sole statistically significant predictor (p = 0.03) for
+amorphous structure formation (Figure S8).
+Importantly, the statistical analysis indicates that SEs in
+Cluster 5 possess ionic conductivity far exceeding those in
+other clusters (Figure 4d). In addition, the distribution of
+synthesis methods within each cluster reveals that the high-
+performance SE materials in Cluster 5 are mainly prepared by
+ball milling (Figure 4e). The nonequilibrium method could
+“freeze” a high-energy and disordered structure that manifests
+as an amorphous material.27,28 Notably, while clusters 4 and 3
+are also dominated by ball milling (78% and 59%,
+respectively), their ionic conductivities are much lower than
+those of Cluster 5. This implies that the synthesis method
+alone is not the determinant of performance of SE materials,
+which is more determined by intrinsic chemical properties in
+Cluster 5 to form these high-conductivity amorphous SEs.
+Driven by the need to understand the structure-performance
+relationship, AutoSEE conducts a deeper investigation into the
+intrinsic chemical properties governing the superior ionic
+transport in Cluster 5. The analysis establishes that Cluster 5
+materials are strongly associated with high charge density of
+both host cations (ρ+, excluding Li) and anions (ρ−) (Figure 4f
+and Figure S9). Integrating insights from literature regarding
+the structural regulation of SEs by high-valence cations and the
+advantages of a weakly coordinating environment for ion
+transport, it is found that highly charge-dense cations (e.g.,
+Ta5+, Al3+) significantly enhance the system’s glass-forming
+ability, which is crucial for kinetically stabilizing the non-
+equilibrium amorphous phase during ball-milling.29−35 Cations
+with high charge density induce the formation of a weakly
+coordinated anionic framework within the amorphous net-
+work, thereby facilitating Li-ion migration with low activation
+energy.32,36−38 The analysis of the composition space using the
+Figure 4. Unsupervised learning for principal distillation. (a) Workflow of the unsupervised clustering analysis engine for automated materials
+discovery. (b) UMAP visualization of material clusters identified by the HDBSCAN algorithm. (c) Enrichment analysis of material phases
+(amorphous vs crystalline) across identified clusters. (d) Comparison of ionic conductivity and activation energy across the six clusters. (e) The
+proportion of different synthesis methodologies within each cluster. (f) Correlation of discovered clusters with key physicochemical properties,
+where “excl” means “excluding” and “cv” refers to the coefficient of variation. The color scale represents standard score (Z-score) of each feature.
+(g) Aitchison space mapping of the mean chemical compositions for clusters. Each plot represents the Aitchison value of all samples within its
+respective cluster, which lies at the center of the 95% confidence interval.
+ACS Energy Letters
+http://pubs.acs.org/journal/aelccp
+Letter
+https://doi.org/10.1021/acsenergylett.6c00020
+ACS Energy Lett. 2026, 11, 3369−3376
+3373

@@ -1,0 +1,131 @@
+paradigm shift from passive data retrieval to proactive, agent-
+driven knowledge distillation and hypothesis generation. The
+modular architecture of AutoSEE ensures its high adaptability.
+By reconfiguring domain-specific toolkits and literature
+screening criteria, AutoSEE can be seamlessly adapted to
+other complex materials such as sulfide, oxide, and polymer
+SEs. For instance, in sulfide systems, the agent can be
+customized to resolve the inherent competition between the
+ionic conductivity and electrochemical stability. This cross-
+system adaptability demonstrates that AutoSEE is not
+restricted to a specific chemical space but serves as a
+generalized platform for accelerating the development of
+next-generation energy materials.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acsenergylett.6c00020.
+Text chunking and self-verification protocol; feature
+engineering; dimensionality reduction; experimental
+methods; algorithm clustering comparison; and logistic
+regression (PDF)
+■AUTHOR INFORMATION
+Corresponding Authors
+Chunpeng Yang −Tianjin Key Laboratory of Advanced
+Carbon and Electrochemical Energy Storage, School of
+Chemical Engineering and Technology, Tianjin University,
+Tianjin 300350, China;
+orcid.org/0000-0001-7075-
+3356; Email: cpyang@tju.edu.cn
+Qilong Wang −Tianjin Key Lab of Machine Learning, School
+of Artificial Intelligence, Tianjin University, Tianjin 300350,
+China; Email: qlwang@tju.edu.cn
+Authors
+Feifei Luo −Tianjin Key Laboratory of Advanced Carbon and
+Electrochemical Energy Storage, School of Chemical
+Engineering and Technology, Tianjin University, Tianjin
+300350, China
+Deyuan Li −Tianjin Key Laboratory of Advanced Carbon
+and Electrochemical Energy Storage, School of Chemical
+Engineering and Technology, Tianjin University, Tianjin
+300350, China
+Zhenyi Lin −Tianjin Key Lab of Machine Learning, School of
+Artificial Intelligence, Tianjin University, Tianjin 300350,
+China
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acsenergylett.6c00020
+Notes
+The authors declare no competing financial interest.
+■ACKNOWLEDGMENTS
+This work was supported by the National Natural Science
+Foundation of China (No. 22379108), Beijing National
+Laboratory for Molecular Sciences (No. BNLMS202404),
+Tianjin Municipal Science and Technology Program (No.
+24JCZXIC00100), Key Laboratory of Knowledge Mining and
+Services in Integrated Publishing for the Education Field (No.
+KT20250801), Haihe Lab of Information Technology
+Application Innovation (No. 22HHXCJC00002), and Haihe
+Laboratory of Sustainable Chemical Transformations (No.
+25HHWCSS00016). The authors also appreciate funding
+support from National Industry-Education Integration Plat-
+form of Energy Storage and Fundamental Research Funds for
+Central Universities.
+■REFERENCES
+(1) Kalnaus, S.; Dudney, N. J.; Westover, A. S.; Herbert, E.;
+Hackney, S. Solid-state batteries: The critical role of mechanics.
+Science 2023, 381 (6664), No. eabg5998.
+(2) Ye, L.; Li, X. A dynamic stability design strategy for lithium
+metal solid state batteries. Nature 2021, 593 (7858), 218−222.
+(3) Zhao, Q.; Stalin, S.; Zhao, C.-Z.; Archer, L. A. Designing solid-
+state electrolytes for safe, energy-dense batteries. Nat. Rev. Mater.
+2020, 5 (3), 229−252.
+(4) Li, X.; Liang, J.; Yang, X.; Adair, K. R.; Wang, C.; Zhao, F.; Sun,
+X. Progress and perspectives on halide lithium conductors for all-
+solid-state lithium batteries. Energy Environ. Sci. 2020, 13 (5), 1429−
+1461.
+(5) Banerjee, A.; Wang, X.; Fang, C.; Wu, E. A.; Meng, Y. S.
+Interfaces and interphases in all-solid-state batteries with inorganic
+solid electrolytes. Chem. Rev. 2020, 120 (14), 6878−6933.
+(6) Janek, J.; Zeier, W. G. Challenges in speeding up solid-state
+battery development. Nat. Energy. 2023, 8 (3), 230−240.
+(7) Liu, S.; Zhou, L.; Zhong, T.; Wu, X.; Neyts, K. Sulfide/Polymer
+Composite Solid-State Electrolytes for All-Solid-State Lithium
+Batteries. Adv. Energy Mater. 2024, 14 (48), 2403602.
+(8) Hu, X.; Chen, S.; Chen, L.; Wang, H.; Zhang, X.; Zhou, Z.
+Automating structure−activity analysis for electrochemical nitrogen
+reduction catalyst design through multi-agent collaborations. Natl. Sci.
+Rev. 2025, 12 (11), nwaf372.
+(9) Zhang, J.; Li, J.; Zhao, G.; Wang, Q.; Guo, Y.-G.; Yang, C.
+Mining Solid-State Electrolytes from Metal−Organic Framework
+Databases through Large Language Models and Representation
+Clustering. J. Am. Chem. Soc. 2025, 147 (44), 40496−40506.
+(10) Zheng, Z.; Zhang, O.; Borgs, C.; Chayes, J. T.; Yaghi, O. M.
+ChatGPT chemistry assistant for text mining and the prediction of
+MOF synthesis. J. Am. Chem. Soc. 2023, 145 (32), 18048−18062.
+(11) Odobesku, R.; Romanova, K.; Mirzaeva, S.; Zagorulko, O.; Sim,
+R.; Khakimullin, R.; Razlivina, J.; Dmitrenko, A.; Vinogradov, V.
+Agent-based multimodal information extraction for nanomaterials. npj
+Comput. Mater. 2025, 11 (1), 194.
+(12) Raabe, D.; Mianroodi, J. R.; Neugebauer, J. Accelerating the
+design of compositionally complex materials via physics-informed
+artificial intelligence. Nat. Comput. Sci. 2023, 3 (3), 198−209.
+(13) Zheng, Z.; Rong, Z.; Rampal, N.; Borgs, C.; Chayes, J. T.;
+Yaghi, O. M. A GPT-4 reticular chemist for guiding MOF discovery.
+Angew. Chem., Int. Ed. 2023, 62 (46), No. e202311983.
+(14) Wang, H.; Fu, T.; Du, Y.; Gao, W.; Huang, K.; Liu, Z.;
+Chandak, P.; Liu, S.; Van Katwyk, P.; Deac, A.; et al. Scientific
+discovery in the age of artificial intelligence. Nature 2023, 620 (7972),
+47−60.
+(15) Yu, S.; Ran, N.; Liu, J. Large-language models: The game-
+changers for materials science research. Artif. Intell. Chem. 2024, 2 (2),
+100076.
+(16) Han, Z.; Zhou, J.; Lu, G.; Piao, Z.; Tao, S.; Gao, R.; Li, C.;
+Zhang, X.; Zhou, G. Uncovering battery electrochemical mechanisms
+by artificial intelligence. Natl. Sci. Rev. 2025, 12 (11), nwaf442.
+(17) Zhao, S.; Chen, S.; Zhou, J.; Li, C.; Tang, T.; Harris, S. J.; Liu,
+Y.; Wan, J.; Li, X. Potential to transform words to watts with large
+language models in battery research. Cell Rep. Phys. Sci. 2024, 5 (3),
+101844.
+(18) Kang, Y.; Lee, W.; Bae, T.; Han, S.; Jang, H.; Kim, J. Harnessing
+large language models to collect and analyze metal−organic
+framework property data set. J. Am. Chem. Soc. 2025, 147 (5),
+3943−3958.
+(19) Jin, L.; Du, Z.; Shu, L.; Cen, Y.; Xu, Y.; Mei, Y.; Zhang, H.
+Transformer-generated atomic embeddings to enhance prediction
+ACS Energy Letters
+http://pubs.acs.org/journal/aelccp
+Letter
+https://doi.org/10.1021/acsenergylett.6c00020
+ACS Energy Lett. 2026, 11, 3369−3376
+3375

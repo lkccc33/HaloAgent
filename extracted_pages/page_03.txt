@@ -1,0 +1,52 @@
+fidelity in extracting key physicochemical parameters, such as
+chemical formula (e.g., Li3InCl6), structural symmetry,
+crystalline state, and critical performance parameters (e.g.,
+ionic conductivity) (Figure 2e). Specifically, the AutoSEE
+agent achieves high precision of 98.9% for chemical formulas,
+95.56% for structure descriptors, and 91.11% for ionic
+conductivity (Figure 2f). These validated outputs generated
+by AutoSEE constitute a high-fidelity data set that is essential
+for the subsequent scientific knowledge elicitation.
+With the fundamental chemical knowledge base established,
+AutoSEE applies its predefined feature engineering tool, which
+converts raw information into physically meaningful numerical
+descriptors, such as cation/anion molar fractions (x), ionic
+radii (r), charge density (ρ), electronegativity (χ), and
+statistical metrics (Figure 3a and Note S2). After compiling
+these parameters into a structured database, AutoSEE
+commences a global and data-driven exploration of halide
+SEs, systematically generating a series of statistical visual-
+izations to intuitively understand the complex, high-dimen-
+sional landscape (Figure S2). A parallel coordinate diagram
+maps the elemental constitution, revealing common cation−
+anion pairing strategies (Figure 3b). The plot clearly indicates
+that Cl, Br, and O are the predominant anions (X), with In, Y,
+and Zr being the most frequent primary cation (M1) partners.
+Furthermore, the connections to the M2 axis reveal common
+aliovalent substitution strategies, such as the frequent pairing
+of In with Zr in chloride-based systems. In the analysis of
+anionic migration characteristics, the distribution of activation
+energy exhibits significant dispersion, indicating that the actual
+performance of Cl−conductors is highly contingent upon the
+local coordination environment and defect states (Figure 3c).
+The ionic conductivity distribution reinforces this complexity
+which exhibits high conductivity outliers across diverse anion
+chemistries, including single-anion and multianion systems
+(Figure 3d). Among these, the oxychloride (Cl, O) mixed-
+anion system shows high conductivity and contains a large
+portion of the high-performing data points in the data set.
+Beyond elemental composition, AutoSEE also analyzes the
+impact of multiple conditions on the ionic conductivity.
+Regarding the synthesis process, the ball-milling route exhibits
+Figure 2. Workflow and performance of autonomous data acquisition by AutoSEE. (a) Literature screening module of AutoSEE for automated
+construction of a high-purity corpus with LLM-driven semantic filtering. (b) Comparison of efficiency and accuracy between AutoSEE and manual
+literature screening. The manual screening is ideally estimated at 10 s per paper. (c) Workflow of AutoSEE for key information extraction. (d)
+Efficiency comparison between text mining by AutoSEE and manual extraction (based on an estimated human-skimming rate of 5 min per paper).
+(e) Exemplification of key material properties for Li3InCl6. (f) Performance evaluation of AutoSEE for parameter extraction with GPT-4o-mini.
+ESW represents electrochemical stability window.
+ACS Energy Letters
+http://pubs.acs.org/journal/aelccp
+Letter
+https://doi.org/10.1021/acsenergylett.6c00020
+ACS Energy Lett. 2026, 11, 3369−3376
+3371

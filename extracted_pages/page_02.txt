@@ -1,0 +1,77 @@
+synthesis conditions, amorphous phase content, and high
+charge density features are the key factors driving high ionic
+conductivity in halide SEs. This finding establishes a
+quantifiable design principle for halide SEs, which is
+experimentally demonstrated by a corresponding new halide
+SE, boron-doped lithium tantalum oxychloride, with high ionic
+conductivity. Furthermore, by changing the initial input of the
+literature and prompts from the user, AutoSEE can be
+extended for targeted investigations in many other domains,
+such as sulfide electrolytes. This work not only provides a
+tangible guide for rational SE design but also demonstrates a
+paradigm shift from simple data retrieval to genuine AI-driven
+scientific discovery.
+Different from conventional text-mining tools that function
+as passive data extractors, AutoSEE operates as an active agent
+capable of self-verification and autonomous knowledge
+distillation, transforming the workflow from linear data
+processing to a closed knowledge exploration loop. For SE
+knowledge exploration, rule distillation, and material discovery,
+AutoSEE uses an LLM (GPT-4o) as its central controller to
+autonomously plan and call upon specialized tools, including
+literature screening, text mining, feature engineering, knowl-
+edge visualization, and machine learning (Figure 1). In
+addition, AutoSEE integrates a retrieval augmented generation
+(RAG)-powered assistant, allowing interactive queries on the
+analysis results based on AutoSEE’s result database (Figure
+S1). Thus, AutoSEE possesses enhanced automation, inter-
+activity, and knowledge integration capabilities for automated
+SE exploration, while human researchers only need to input
+raw literature and instruction prompts to initiate the research
+workflow and gain AutoSEE’s output for new SE materials.
+The reliability of data-driven scientific research depends on
+the quality of its underlying data.14,26 To this end, AutoSEE
+integrates intelligent literature screening and information
+extraction, both of which are rigorously benchmarked against
+human-curated ground truth to guarantee system robustness
+and data fidelity. During the initial literature screening phase,
+simple keyword matching proves fundamentally inadequate
+due to their inability to resolve terminological ambiguity and
+capture emergent material nomenclature, which is an acute
+challenge in SE research, where chemical formulas, abbrevia-
+tions, and structure descriptors often vary across publications.
+Such limitations inevitably lead to a truncated and potentially
+biased literature corpus. AutoSEE overcomes these constraints
+by deploying semantic classification models based on
+contextual interpretation (Figure 2a). This approach achieves
+99% precision when classifying 226 halide SE publications
+within just 17 s, which represents exceptional accuracy and an
+efficiency gain of approximately 2 orders of magnitude (∼133
+times) compared to manual screening (Figure 2b).
+Subsequently, in the stage of key information extraction,
+AutoSEE introduces a self-verifying text-mining framework
+(Figure 2c). Distinct from conventional extraction tools that
+rely on fixed templates and rule-based patterns, AutoSEE
+segments each article into semantically coherent text chunks
+and employs an LLM (GPT-4o-mini in this work) to identify
+multiple categories of information based on a contextual
+understanding. After generating candidate results, AutoSEE
+immediately invokes the self-verification protocol to re-
+examine the original source text, only retaining data that can
+be explicitly supported by verifiable evidence, while rejecting
+and re-extracting unsupported outputs (Note S1). This closed-
+loop, evidence-driven reasoning pipeline effectively mitigates
+the hallucination risks and ensures extracted information
+explicitly supported by the source text, enabling even cost-
+effective GPT-4o-mini to achieve high extraction precision.
+Efficiency assessment indicates that this text mining process
+requires only 4.68 min (Figure 2d) and demonstrates high
+Figure 1. Schematic illustration of the AutoSEE agent framework. AutoSEE integrates multiple tools to generate a verifiable result data set, which
+concurrently serves as an exclusive information source for interactive querying of analysis outcomes. Based on the specialized data set, AutoSEE
+independently outputs chemical principles for designing new SE materials.
+ACS Energy Letters
+http://pubs.acs.org/journal/aelccp
+Letter
+https://doi.org/10.1021/acsenergylett.6c00020
+ACS Energy Lett. 2026, 11, 3369−3376
+3370

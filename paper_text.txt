@@ -1,0 +1,437 @@
+                                                                                                          http://pubs.acs.org/journal/aelccp                                                                                                                      Letter
+
+
+
+                                                                                                          AutoSEE: An Artificial Intelligence Agent for Automated Solid
+                                                                                                          Electrolyte Exploration
+                                                                                                          Feifei Luo, Deyuan Li, Zhenyi Lin, Qilong Wang,* and Chunpeng Yang*
+                                                                                                                 Cite This: ACS Energy Lett. 2026, 11, 3369−3376                                     Read Online
+
+
+                                                                                                          ACCESS                               Metrics & More                           Article Recommendations               *
+                                                                                                                                                                                                                              sı Supporting Information
+See https://pubs.acs.org/sharingguidelines for options on how to legitimately share published articles.
+
+
+
+
+                                                                                                          ABSTRACT: To address the challenge of complex chemical spaces in solid-state battery
+   Downloaded via HONG KONG POLYTECHNIC UNIV on June 25, 2026 at 12:49:27 (UTC).
+
+
+
+
+                                                                                                          research, we develop a research agent for automated solid electrolyte exploration, AutoSEE,
+                                                                                                          which enables efficient end-to-end research, autonomously revealing design principles for high-
+                                                                                                          performance solid electrolytes. By leveraging GPT-4o as a central controller, AutoSEE
+                                                                                                          orchestrates specialized tools such as literature screening, text mining, and machine learning to
+                                                                                                          construct specialized data sets and distill principles. Taking halide solid electrolytes as an
+                                                                                                          example, AutoSEE processes 226 relevant articles with an average precision of 93.4% within 5
+                                                                                                          min and employs unsupervised clustering to autonomously distill a critical design principle that
+                                                                                                          halide solid electrolytes featuring high charge density favor an amorphous phase and high ionic
+                                                                                                          conductivity. Guided by this principle, we found an unexplored electrolyte LiTaB0.32O0.98Cl5,
+                                                                                                          which possesses a high ionic conductivity (7.82 mS cm−1), experimentally validating the agent-
+                                                                                                          distilled rule. AutoSEE showcases a paradigm shift from simple data retrieval to agentic
+                                                                                                          knowledge exploration.
+
+
+
+                                                                                                          L     ithium-ion batteries are widely used in portable electronic
+                                                                                                                devices and electric vehicles, but the safety hazards posed
+                                                                                                          by the flammable liquid electrolytes and limitations in energy
+                                                                                                                                                                                               chemical semantics and cross-scale coupling effects prevalent
+                                                                                                                                                                                               in energy chemistry.22,23 Furthermore, despite the capacity of
+                                                                                                                                                                                               current advanced LLM workflows to integrate tools and
+                                                                                                          density impede their further development.1 By using nonflam-                         execute complex tasks, they remain fundamentally segmented
+                                                                                                          mable solid electrolytes (SEs), all-solid-state batteries are                        rather than autonomous and closed loop in nature. These
+                                                                                                          expected to be the next-generation batteries.2,3 This has driven                     systems frequently require substantial human intervention in
+                                                                                                          intense research on various SEs for superior ionic conductivity,                     critical stages, such as knowledge distillation, model prediction,
+                                                                                                          high electrochemical stability, and robust operational dura-                         and experimental guidance, lacking the decision-making
+                                                                                                          bility.4,5 With a wide spectrum of potential candidate SEs                           capacity to autonomously extract information, formulate
+                                                                                                          (such as polymers, oxides, sulfides, and halides) and                                verifiable hypotheses, and guide end-to-end experimentation
+                                                                                                          complicated ion transport mechanisms in SEs, it remains                              from the unstructured literature. The core bottleneck faced by
+                                                                                                          inconclusive which class of SEs offers the most viable solution                      domain experts is not merely information retrieval but an
+                                                                                                          for practical application.6,7 However, conventional materials                        intelligent workflow capable of autonomous scientific discov-
+                                                                                                          discovery still depends on trial-and-error experimentation,                          ery.14,24,25
+                                                                                                          which is labor-intensive and time-consuming.8−10 In the era of                          Herein, we build a research agent, Automated Solid
+                                                                                                          information overload, human’s limited accumulation of                                Electrolyte Explorer (AutoSEE) to perform end-to-end SE
+                                                                                                          experience and domain insight struggle to parse complex,                             research and distill the design paradigm for high-performance
+                                                                                                          nonlinear coupling effects between composition, structure, and                       SEs. Taking halide SEs as an example, requiring only initial
+                                                                                                          performance, thereby obscuring actionable design rules and                           input of literature and requirements (prompts) from human
+                                                                                                          slowing the pace of materials discovery.11,12                                        researchers, AutoSEE efficiently processes 226 primary articles
+                                                                                                             Recently, artificial intelligence (AI), particularly large                        within 5 min, generates a high-fidelity data set, and
+                                                                                                          language models (LLMs), present a unprecedented oppor-                               autonomously unveils a design principle for halide SEs.
+                                                                                                          tunity to accelerate this process.13−16 Researchers are actively                     Specifically, AutoSEE independently finds that nonequilibrium
+                                                                                                          exploring integrating AI systems, especially LLMs, as an
+                                                                                                          intelligent research assistant, leveraging their sophisticated
+                                                                                                          reasoning and language comprehension to orchestrate                                  Received: January 4, 2026
+                                                                                                          specialized databases,17,18 predictive models,19,20 and gener-                       Revised: February 25, 2026
+                                                                                                          ative tools to execute complex tasks ranging from performance                        Accepted: March 26, 2026
+                                                                                                          prediction to inverse design.21 However, existing LLM                                Published: April 2, 2026
+                                                                                                          applications still encounter challenges due to insufficient
+                                                                                                          domain knowledge depth when parsing the highly specialized
+
+                                                                                                                                                     © 2026 American Chemical Society                                           https://doi.org/10.1021/acsenergylett.6c00020
+                                                                                                                                                                                        3369                                             ACS Energy Lett. 2026, 11, 3369−3376
+ACS Energy Letters                                             http://pubs.acs.org/journal/aelccp                                                 Letter
+
+
+
+
+Figure 1. Schematic illustration of the AutoSEE agent framework. AutoSEE integrates multiple tools to generate a verifiable result data set, which
+concurrently serves as an exclusive information source for interactive querying of analysis outcomes. Based on the specialized data set, AutoSEE
+independently outputs chemical principles for designing new SE materials.
+
+synthesis conditions, amorphous phase content, and high                      extraction, both of which are rigorously benchmarked against
+charge density features are the key factors driving high ionic               human-curated ground truth to guarantee system robustness
+conductivity in halide SEs. This finding establishes a                       and data fidelity. During the initial literature screening phase,
+quantifiable design principle for halide SEs, which is                       simple keyword matching proves fundamentally inadequate
+experimentally demonstrated by a corresponding new halide                    due to their inability to resolve terminological ambiguity and
+SE, boron-doped lithium tantalum oxychloride, with high ionic                capture emergent material nomenclature, which is an acute
+conductivity. Furthermore, by changing the initial input of the              challenge in SE research, where chemical formulas, abbrevia-
+literature and prompts from the user, AutoSEE can be                         tions, and structure descriptors often vary across publications.
+extended for targeted investigations in many other domains,                  Such limitations inevitably lead to a truncated and potentially
+such as sulfide electrolytes. This work not only provides a                  biased literature corpus. AutoSEE overcomes these constraints
+tangible guide for rational SE design but also demonstrates a                by deploying semantic classification models based on
+paradigm shift from simple data retrieval to genuine AI-driven               contextual interpretation (Figure 2a). This approach achieves
+scientific discovery.                                                        99% precision when classifying 226 halide SE publications
+   Different from conventional text-mining tools that function               within just 17 s, which represents exceptional accuracy and an
+as passive data extractors, AutoSEE operates as an active agent              efficiency gain of approximately 2 orders of magnitude (∼133
+capable of self-verification and autonomous knowledge                        times) compared to manual screening (Figure 2b).
+distillation, transforming the workflow from linear data                        Subsequently, in the stage of key information extraction,
+processing to a closed knowledge exploration loop. For SE                    AutoSEE introduces a self-verifying text-mining framework
+knowledge exploration, rule distillation, and material discovery,            (Figure 2c). Distinct from conventional extraction tools that
+AutoSEE uses an LLM (GPT-4o) as its central controller to                    rely on fixed templates and rule-based patterns, AutoSEE
+autonomously plan and call upon specialized tools, including                 segments each article into semantically coherent text chunks
+literature screening, text mining, feature engineering, knowl-               and employs an LLM (GPT-4o-mini in this work) to identify
+edge visualization, and machine learning (Figure 1). In                      multiple categories of information based on a contextual
+addition, AutoSEE integrates a retrieval augmented generation                understanding. After generating candidate results, AutoSEE
+(RAG)-powered assistant, allowing interactive queries on the                 immediately invokes the self-verification protocol to re-
+analysis results based on AutoSEE’s result database (Figure                  examine the original source text, only retaining data that can
+S1). Thus, AutoSEE possesses enhanced automation, inter-                     be explicitly supported by verifiable evidence, while rejecting
+activity, and knowledge integration capabilities for automated               and re-extracting unsupported outputs (Note S1). This closed-
+SE exploration, while human researchers only need to input                   loop, evidence-driven reasoning pipeline effectively mitigates
+raw literature and instruction prompts to initiate the research              the hallucination risks and ensures extracted information
+workflow and gain AutoSEE’s output for new SE materials.                     explicitly supported by the source text, enabling even cost-
+   The reliability of data-driven scientific research depends on             effective GPT-4o-mini to achieve high extraction precision.
+the quality of its underlying data.14,26 To this end, AutoSEE                   Efficiency assessment indicates that this text mining process
+integrates intelligent literature screening and information                  requires only 4.68 min (Figure 2d) and demonstrates high
+                                                                      3370                                      https://doi.org/10.1021/acsenergylett.6c00020
+                                                                                                                         ACS Energy Lett. 2026, 11, 3369−3376
+ACS Energy Letters                                           http://pubs.acs.org/journal/aelccp                                                Letter
+
+
+
+
+Figure 2. Workflow and performance of autonomous data acquisition by AutoSEE. (a) Literature screening module of AutoSEE for automated
+construction of a high-purity corpus with LLM-driven semantic filtering. (b) Comparison of efficiency and accuracy between AutoSEE and manual
+literature screening. The manual screening is ideally estimated at 10 s per paper. (c) Workflow of AutoSEE for key information extraction. (d)
+Efficiency comparison between text mining by AutoSEE and manual extraction (based on an estimated human-skimming rate of 5 min per paper).
+(e) Exemplification of key material properties for Li3InCl6. (f) Performance evaluation of AutoSEE for parameter extraction with GPT-4o-mini.
+ESW represents electrochemical stability window.
+
+fidelity in extracting key physicochemical parameters, such as             maps the elemental constitution, revealing common cation−
+chemical formula (e.g., Li3InCl6), structural symmetry,                    anion pairing strategies (Figure 3b). The plot clearly indicates
+crystalline state, and critical performance parameters (e.g.,              that Cl, Br, and O are the predominant anions (X), with In, Y,
+ionic conductivity) (Figure 2e). Specifically, the AutoSEE                 and Zr being the most frequent primary cation (M1) partners.
+agent achieves high precision of 98.9% for chemical formulas,              Furthermore, the connections to the M2 axis reveal common
+95.56% for structure descriptors, and 91.11% for ionic                     aliovalent substitution strategies, such as the frequent pairing
+conductivity (Figure 2f). These validated outputs generated                of In with Zr in chloride-based systems. In the analysis of
+by AutoSEE constitute a high-fidelity data set that is essential           anionic migration characteristics, the distribution of activation
+for the subsequent scientific knowledge elicitation.                       energy exhibits significant dispersion, indicating that the actual
+   With the fundamental chemical knowledge base established,               performance of Cl− conductors is highly contingent upon the
+AutoSEE applies its predefined feature engineering tool, which             local coordination environment and defect states (Figure 3c).
+converts raw information into physically meaningful numerical              The ionic conductivity distribution reinforces this complexity
+descriptors, such as cation/anion molar fractions (x), ionic               which exhibits high conductivity outliers across diverse anion
+radii (r), charge density (ρ), electronegativity (χ), and                  chemistries, including single-anion and multianion systems
+statistical metrics (Figure 3a and Note S2). After compiling               (Figure 3d). Among these, the oxychloride (Cl, O) mixed-
+these parameters into a structured database, AutoSEE                       anion system shows high conductivity and contains a large
+commences a global and data-driven exploration of halide                   portion of the high-performing data points in the data set.
+SEs, systematically generating a series of statistical visual-                Beyond elemental composition, AutoSEE also analyzes the
+izations to intuitively understand the complex, high-dimen-                impact of multiple conditions on the ionic conductivity.
+sional landscape (Figure S2). A parallel coordinate diagram                Regarding the synthesis process, the ball-milling route exhibits
+                                                                    3371                                     https://doi.org/10.1021/acsenergylett.6c00020
+                                                                                                                      ACS Energy Lett. 2026, 11, 3369−3376
+ACS Energy Letters                                             http://pubs.acs.org/journal/aelccp                                                  Letter
+
+
+
+
+Figure 3. Feature engineering and composition-structure−property relationships. (a) Feature engineering and visual analysis module by AutoSEE
+for initial data exploration. (b) Mapping prevalent cation−anion combinations in halide SEs through parallel coordinate analysis. In the plot, line
+color distinguishes between different anion systems, while line thickness corresponds to the weight of each combination. (c) Activation energy
+distribution of halide SEs with different anionic compositions. (d) Correlation between anionic composition and ionic conductivity in halide SEs.
+(e) Ionic conductivities of halide SEs by different synthesis methods. (f) Ionic conductivity of halide SEs with different phases. (g) Correlation
+between cation charge density, ionic conductivity, and material families.
+
+substantial performance variability but yields the highest ionic              structures within the chemical composition space without the
+conductivity peak values (Figure 3e). Furthermore, structural                 need for labeled data. This selection not only highlights
+state data show that amorphous materials display a                            AutoSEE’s intelligence in data processing but also demon-
+conductivity distribution more conducive to high performance,                 strates its adaptability and efficiency in data-sparse energy
+whereas crystalline and mixed-phase samples are predom-                       materials research. To handle high-dimensional data, AutoSEE
+inantly concentrated in the low-conductivity regime (Figure                   incorporates dimensionality reduction techniques such as
+3f). To uncover the principles governing this observation,                    Principal Component Analysis (PCA) and Uniform Manifold
+AutoSEE correlates these descriptors with performance,                        Approximation and Projection (UMAP) to compress the
+systematically generating statistical visualizations to identify              original data into a more manageable lower-dimensional
+the performance-governing factors (Figures 3g, S3, and S4).                   representation (Figure 4a and Note S3). Following this,
+While performance variations exist between categories, the                    AutoSEE conducts a rigorous multimodel comparison to
+distribution ranges for ionic conductivity exhibit significant                objectively select the optimal clustering algorithm for this data
+overlap and are considerably broad. This initial survey confirms              set (Figures S5 and S6). Among these algorithms, Hierarchical
+that simple two-dimensional correlations are insufficient to                  Density-Based Spatial Clustering of Applications with Noise
+decode the intrinsic chemical signatures that govern high                     (HDBSCAN) successfully resolves six compact, well-separated,
+performance within the high-dimensional feature space, thus                   and nonspherical clusters, which align with the intrinsic
+necessitating a more dedicated analytical approach (i.e.,                     structure of the data set (Figure 4b and Figure S7). Correlating
+machine learning) to reveal deeper design rules.                              cluster membership with key material properties suggests that
+  To distill latent design rules for halide SEs from the data,                the material phase structure is the primary classification
+AutoSEE seamlessly calls upon its machine learning module.                    criterion. Enrichment analysis further supports this finding,
+AutoSEE selects an unsupervised clustering approach primarily                 identifying Cluster 5 as a unique family dominated by
+because it can automatically identify underlying patterns and                 amorphous materials (Figure 4c). Logistic regression analysis
+                                                                       3372                                      https://doi.org/10.1021/acsenergylett.6c00020
+                                                                                                                          ACS Energy Lett. 2026, 11, 3369−3376
+ACS Energy Letters                                              http://pubs.acs.org/journal/aelccp                                                 Letter
+
+
+
+
+Figure 4. Unsupervised learning for principal distillation. (a) Workflow of the unsupervised clustering analysis engine for automated materials
+discovery. (b) UMAP visualization of material clusters identified by the HDBSCAN algorithm. (c) Enrichment analysis of material phases
+(amorphous vs crystalline) across identified clusters. (d) Comparison of ionic conductivity and activation energy across the six clusters. (e) The
+proportion of different synthesis methodologies within each cluster. (f) Correlation of discovered clusters with key physicochemical properties,
+where “excl” means “excluding” and “cv” refers to the coefficient of variation. The color scale represents standard score (Z-score) of each feature.
+(g) Aitchison space mapping of the mean chemical compositions for clusters. Each plot represents the Aitchison value of all samples within its
+respective cluster, which lies at the center of the 95% confidence interval.
+
+provided further quantitative support, confirming that Cluster                   Driven by the need to understand the structure-performance
+5 is the sole statistically significant predictor (p = 0.03) for              relationship, AutoSEE conducts a deeper investigation into the
+amorphous structure formation (Figure S8).                                    intrinsic chemical properties governing the superior ionic
+   Importantly, the statistical analysis indicates that SEs in                transport in Cluster 5. The analysis establishes that Cluster 5
+Cluster 5 possess ionic conductivity far exceeding those in                   materials are strongly associated with high charge density of
+other clusters (Figure 4d). In addition, the distribution of                  both host cations (ρ+, excluding Li) and anions (ρ−) (Figure 4f
+synthesis methods within each cluster reveals that the high-                  and Figure S9). Integrating insights from literature regarding
+performance SE materials in Cluster 5 are mainly prepared by                  the structural regulation of SEs by high-valence cations and the
+ball milling (Figure 4e). The nonequilibrium method could                     advantages of a weakly coordinating environment for ion
+“freeze” a high-energy and disordered structure that manifests                transport, it is found that highly charge-dense cations (e.g.,
+as an amorphous material.27,28 Notably, while clusters 4 and 3                Ta5+, Al3+) significantly enhance the system’s glass-forming
+are also dominated by ball milling (78% and 59%,                              ability, which is crucial for kinetically stabilizing the non-
+respectively), their ionic conductivities are much lower than                 equilibrium amorphous phase during ball-milling.29−35 Cations
+those of Cluster 5. This implies that the synthesis method                    with high charge density induce the formation of a weakly
+alone is not the determinant of performance of SE materials,                  coordinated anionic framework within the amorphous net-
+which is more determined by intrinsic chemical properties in                  work, thereby facilitating Li-ion migration with low activation
+Cluster 5 to form these high-conductivity amorphous SEs.                      energy.32,36−38 The analysis of the composition space using the
+                                                                       3373                                      https://doi.org/10.1021/acsenergylett.6c00020
+                                                                                                                          ACS Energy Lett. 2026, 11, 3369−3376
+ACS Energy Letters                                              http://pubs.acs.org/journal/aelccp                                                   Letter
+
+
+
+
+Figure 5. Elemental enrichment analysis for SE material design. Deviation of elemental frequencies in Cluster 5 relative to the global data set, where
+the element frequency is calculated by normalizing the element count to the maximum element count within the cluster. Red areas indicate that
+elements are enriched in the cluster, blue areas indicate absence, and the color intensity corresponds to frequency difference.
+
+Aitchison center also shows that materials in Cluster 5                        composition. Nonequilibrium ball-milling introduces structural
+consistently occupy a characteristic chemical composition                      disorder, while cations with high charge density (Ta5+, B3+) act
+region: a higher anion fraction, a moderate Li+ fraction, and a                as network formers to kinetically stabilize the amorphous
+controlled total amount of framework cations (Figure 4g and                    phase. This unique framework prevents recrystallization and
+Figure S10). This stoichiometry could structurally favor a                     facilitates rapid Li-ion transport. To validate the general-
+larger bottleneck radius for ion migration and enhance the                     izability of the AutoSEE-distilled “charge density rule”, we
+connectivity of the 3D diffusion pathways.39,40                                further explored the chemical space by incorporating B, Si, Sn,
+   To translate the high-performance materials into actionable                 and Zr as comparative controls. Experimental results show that
+design principles, AutoSEE performs quantitative statistical                   substituting Ta5+ with the low-charge-density cations, such as
+analysis at the elemental level. It calculates the frequency of                Sn4+ (LiTaSnOCl) or Zr4+ (LiTaZrOCl), leads to a significant
+each chemical element within each cluster and in the global                    decrease in ionic conductivity to 4.72 mS cm−1 and 2.32 mS
+data set, using the frequency difference (Δfreq) to quantify the               cm−1, respectively. Conversely, incorporating high-charge-
+enrichment or depletion of each element in high-performance                    density Si4+ (LiTaSiOCl) yields a superior conductivity of
+materials, thereby revealing the elemental signature. The                      7.67 mS cm−1. The clear performance trend (LiTaBOCl >
+resulting map shows a strong enrichment of framework ions                      LiTaSiOCl > LiTaOCl > LiTaSnOCl > LiTaZrOCl) strictly
+such as Ta, Al, Ga, and O in Cluster 5 (Δfreq ≥ 0.15) (Figure                  correlates with the decreasing average cation charge density of
+5). Critically, these preferentially selected cations and anions               the framework. These comparative analyses explicitly demon-
+all possess high charge density, providing element-level                       strate that high ionic conductivity is not merely a “Ta effect”
+evidence for the principle that a high charge density favors                   but is governed by the ρ+. This structure and ionic conductivity
+an amorphous structure and facilitates high ionic conductivity                 provide strong experimental support for the data-driven design
+for halide SEs.                                                                paradigm and demonstrate the universality and effectiveness of
+   For validating and extending this design principle for halide               the high-charge-density strategy in developing novel electrolyte
+SEs revealed by AutoSEE, we experimentally verify the                          systems. Notably, the reliability of this strategy remains
+unexplored chemical space of halide SEs. We note that                          consistent across variations in the literature corpus size and
+boron (B) is not enriched in Cluster 5 as B has rarely been                    composition (Note S6). Together, this data-driven framework
+investigated as a doping element for halide SEs, whereas B                     decodes Cluster 5 from a simple statistical label into a
+similarly possesses the key characteristic of high charge density              reproducible, unified design paradigm that integrates chemical
+and is expected to form amorphous, highly conductive halide                    composition, crystal structure, and ion dynamics.
+SEs. We thus combined the B element with the Ta element                           In conclusion, we have developed and validated an LLM-
+enriched in Cluster 5, to design and synthesize a novel halide                 driven autonomous research agent AutoSEE that transforms
+SE LiTaB0.32O0.98Cl5 (LiTaBOCl) (Note S4). The X-ray                           raw solid-battery literature into actionable knowledge for SEs.
+diffraction (XRD) pattern of LiTaBOCl shows no Bragg peaks                     By overcoming the traditional bottleneck of manual chemistry
+of crystals, indicating that the material possesses an amorphous               and materials data analysis, AutoSEE autonomously unveils a
+structure (Figure S11). According to the electrochemical                       design principle for high-performance halide SEs. This agent-
+impedance spectroscopy, the LiTaBOCl material has a high                       generated principle indicates that nonequilibrium synthesis,
+ionic conductivity of 7.82 mS cm−1 at 30 °C (Figure S12),                      definitive compositional features like high charge density, and
+which surpasses the LiTaO0.5Cl5 (LiTaOCl) baseline system                      amorphous phase content provides a guide for rational
+(6.62 mS cm−1). The high ionic conductivity of LiTaBOCl                        materials design. More broadly, AutoSEE represents an
+originates from the synergy between the synthesis and                          advancement in scientific methodology, showcasing a critical
+                                                                        3374                                       https://doi.org/10.1021/acsenergylett.6c00020
+                                                                                                                            ACS Energy Lett. 2026, 11, 3369−3376
+ACS Energy Letters                                         http://pubs.acs.org/journal/aelccp                                                       Letter
+
+paradigm shift from passive data retrieval to proactive, agent-             Laboratory of Sustainable Chemical Transformations (No.
+driven knowledge distillation and hypothesis generation. The                25HHWCSS00016). The authors also appreciate funding
+modular architecture of AutoSEE ensures its high adaptability.              support from National Industry-Education Integration Plat-
+By reconfiguring domain-specific toolkits and literature                    form of Energy Storage and Fundamental Research Funds for
+screening criteria, AutoSEE can be seamlessly adapted to                    Central Universities.
+other complex materials such as sulfide, oxide, and polymer
+SEs. For instance, in sulfide systems, the agent can be
+customized to resolve the inherent competition between the
+ionic conductivity and electrochemical stability. This cross-
+                                                                            ■    REFERENCES
+                                                                              (1) Kalnaus, S.; Dudney, N. J.; Westover, A. S.; Herbert, E.;
+                                                                            Hackney, S. Solid-state batteries: The critical role of mechanics.
+system adaptability demonstrates that AutoSEE is not                        Science 2023, 381 (6664), No. eabg5998.
+restricted to a specific chemical space but serves as a                       (2) Ye, L.; Li, X. A dynamic stability design strategy for lithium
+generalized platform for accelerating the development of                    metal solid state batteries. Nature 2021, 593 (7858), 218−222.
+next-generation energy materials.                                             (3) Zhao, Q.; Stalin, S.; Zhao, C.-Z.; Archer, L. A. Designing solid-
+
+■
+*
+    ASSOCIATED CONTENT
+sı Supporting Information
+                                                                            state electrolytes for safe, energy-dense batteries. Nat. Rev. Mater.
+                                                                            2020, 5 (3), 229−252.
+                                                                              (4) Li, X.; Liang, J.; Yang, X.; Adair, K. R.; Wang, C.; Zhao, F.; Sun,
+                                                                            X. Progress and perspectives on halide lithium conductors for all-
+The Supporting Information is available free of charge at                   solid-state lithium batteries. Energy Environ. Sci. 2020, 13 (5), 1429−
+https://pubs.acs.org/doi/10.1021/acsenergylett.6c00020.                     1461.
+      Text chunking and self-verification protocol; feature                   (5) Banerjee, A.; Wang, X.; Fang, C.; Wu, E. A.; Meng, Y. S.
+      engineering; dimensionality reduction; experimental                   Interfaces and interphases in all-solid-state batteries with inorganic
+      methods; algorithm clustering comparison; and logistic                solid electrolytes. Chem. Rev. 2020, 120 (14), 6878−6933.
+                                                                              (6) Janek, J.; Zeier, W. G. Challenges in speeding up solid-state
+      regression (PDF)                                                      battery development. Nat. Energy. 2023, 8 (3), 230−240.
+
+■   AUTHOR INFORMATION
+Corresponding Authors
+                                                                              (7) Liu, S.; Zhou, L.; Zhong, T.; Wu, X.; Neyts, K. Sulfide/Polymer
+                                                                            Composite Solid-State Electrolytes for All-Solid-State Lithium
+                                                                            Batteries. Adv. Energy Mater. 2024, 14 (48), 2403602.
+                                                                              (8) Hu, X.; Chen, S.; Chen, L.; Wang, H.; Zhang, X.; Zhou, Z.
+  Chunpeng Yang − Tianjin Key Laboratory of Advanced                        Automating structure−activity analysis for electrochemical nitrogen
+   Carbon and Electrochemical Energy Storage, School of                     reduction catalyst design through multi-agent collaborations. Natl. Sci.
+   Chemical Engineering and Technology, Tianjin University,                 Rev. 2025, 12 (11), nwaf372.
+   Tianjin 300350, China; orcid.org/0000-0001-7075-                           (9) Zhang, J.; Li, J.; Zhao, G.; Wang, Q.; Guo, Y.-G.; Yang, C.
+   3356; Email: cpyang@tju.edu.cn                                           Mining Solid-State Electrolytes from Metal−Organic Framework
+  Qilong Wang − Tianjin Key Lab of Machine Learning, School                 Databases through Large Language Models and Representation
+   of Artificial Intelligence, Tianjin University, Tianjin 300350,          Clustering. J. Am. Chem. Soc. 2025, 147 (44), 40496−40506.
+   China; Email: qlwang@tju.edu.cn                                            (10) Zheng, Z.; Zhang, O.; Borgs, C.; Chayes, J. T.; Yaghi, O. M.
+                                                                            ChatGPT chemistry assistant for text mining and the prediction of
+Authors                                                                     MOF synthesis. J. Am. Chem. Soc. 2023, 145 (32), 18048−18062.
+                                                                              (11) Odobesku, R.; Romanova, K.; Mirzaeva, S.; Zagorulko, O.; Sim,
+   Feifei Luo − Tianjin Key Laboratory of Advanced Carbon and               R.; Khakimullin, R.; Razlivina, J.; Dmitrenko, A.; Vinogradov, V.
+     Electrochemical Energy Storage, School of Chemical                     Agent-based multimodal information extraction for nanomaterials. npj
+     Engineering and Technology, Tianjin University, Tianjin                Comput. Mater. 2025, 11 (1), 194.
+     300350, China                                                            (12) Raabe, D.; Mianroodi, J. R.; Neugebauer, J. Accelerating the
+   Deyuan Li − Tianjin Key Laboratory of Advanced Carbon                    design of compositionally complex materials via physics-informed
+     and Electrochemical Energy Storage, School of Chemical                 artificial intelligence. Nat. Comput. Sci. 2023, 3 (3), 198−209.
+     Engineering and Technology, Tianjin University, Tianjin                  (13) Zheng, Z.; Rong, Z.; Rampal, N.; Borgs, C.; Chayes, J. T.;
+     300350, China                                                          Yaghi, O. M. A GPT-4 reticular chemist for guiding MOF discovery.
+                                                                            Angew. Chem., Int. Ed. 2023, 62 (46), No. e202311983.
+   Zhenyi Lin − Tianjin Key Lab of Machine Learning, School of
+                                                                              (14) Wang, H.; Fu, T.; Du, Y.; Gao, W.; Huang, K.; Liu, Z.;
+     Artificial Intelligence, Tianjin University, Tianjin 300350,           Chandak, P.; Liu, S.; Van Katwyk, P.; Deac, A.; et al. Scientific
+     China                                                                  discovery in the age of artificial intelligence. Nature 2023, 620 (7972),
+Complete contact information is available at:                               47−60.
+https://pubs.acs.org/10.1021/acsenergylett.6c00020                            (15) Yu, S.; Ran, N.; Liu, J. Large-language models: The game-
+                                                                            changers for materials science research. Artif. Intell. Chem. 2024, 2 (2),
+Notes                                                                       100076.
+                                                                              (16) Han, Z.; Zhou, J.; Lu, G.; Piao, Z.; Tao, S.; Gao, R.; Li, C.;
+The authors declare no competing financial interest.                        Zhang, X.; Zhou, G. Uncovering battery electrochemical mechanisms
+
+■   ACKNOWLEDGMENTS
+This work was supported by the National Natural Science
+                                                                            by artificial intelligence. Natl. Sci. Rev. 2025, 12 (11), nwaf442.
+                                                                              (17) Zhao, S.; Chen, S.; Zhou, J.; Li, C.; Tang, T.; Harris, S. J.; Liu,
+                                                                            Y.; Wan, J.; Li, X. Potential to transform words to watts with large
+Foundation of China (No. 22379108), Beijing National                        language models in battery research. Cell Rep. Phys. Sci. 2024, 5 (3),
+                                                                            101844.
+Laboratory for Molecular Sciences (No. BNLMS202404),                          (18) Kang, Y.; Lee, W.; Bae, T.; Han, S.; Jang, H.; Kim, J. Harnessing
+Tianjin Municipal Science and Technology Program (No.                       large language models to collect and analyze metal−organic
+24JCZXIC00100), Key Laboratory of Knowledge Mining and                      framework property data set. J. Am. Chem. Soc. 2025, 147 (5),
+Services in Integrated Publishing for the Education Field (No.              3943−3958.
+KT20250801), Haihe Lab of Information Technology                              (19) Jin, L.; Du, Z.; Shu, L.; Cen, Y.; Xu, Y.; Mei, Y.; Zhang, H.
+Application Innovation (No. 22HHXCJC00002), and Haihe                       Transformer-generated atomic embeddings to enhance prediction
+
+                                                                     3375                                         https://doi.org/10.1021/acsenergylett.6c00020
+                                                                                                                           ACS Energy Lett. 2026, 11, 3369−3376
+ACS Energy Letters                                                   http://pubs.acs.org/journal/aelccp                                                       Letter
+
+accuracy of crystal properties with machine learning. Nat. Commun.                     (36) Krauskopf, T.; Pompe, C.; Kraft, M. A.; Zeier, W. G. Influence
+2025, 16 (1), 1210.                                                                   of Lattice Dynamics on Na+ Transport in the Solid Electrolyte
+  (20) Kang, Y.; Kim, J. ChatMOF: an artificial intelligence system for               Na3PS4−xSex. Chem. Mater. 2017, 29 (20), 8859−8869.
+predicting and generating metal-organic frameworks using large                         (37) Ding, J.; Gupta, M. K.; Rosenbach, C.; Lin, H.-M.; Osti, N. C.;
+language models. Nat. Commun. 2024, 15 (1), 4705.                                     Abernathy, D. L.; Zeier, W. G.; Delaire, O. Liquid-like dynamics in a
+  (21) Zheng, Z.; Alawadhi, A. H.; Chheda, S.; Neumann, S. E.;                        solid-state lithium electrolyte. Nat. Phys. 2025, 21 (1), 118−125.
+Rampal, N.; Liu, S.; Nguyen, H. L.; Lin, Y.-h.; Rong, Z.; Siepmann, J.                 (38) Gupta, M.; Goel, P.; Mittal, R.; Choudhury, N.; Chaplot, S.
+I.; et al. Shaping the water-harvesting behavior of metal−organic                     Phonon instability and mechanism of superionic conduction in Li2O.
+frameworks aided by fine-tuned GPT models. J. Am. Chem. Soc. 2023,                    Phys. Rev. B Condens. Matter 2012, 85 (18), 184304.
+145 (51), 28284−28295.                                                                 (39) Li, F.; Cheng, X.; Lu, L.-L.; Yin, Y.-C.; Luo, J.-D.; Lu, G.; Meng,
+  (22) Liu, Y.; Yang, Z.; Yu, Z.; Liu, Z.; Liu, D.; Lin, H.; Li, M.; Ma, S.;          Y.-F.; Mo, H.; Tian, T.; Yang, J.-T.; et al. Stable all-solid-state lithium
+Avdeev, M.; Shi, S. Generative artificial intelligence and its                        metal batteries enabled by machine learning simulation designed
+                                                                                      halide electrolytes. Nano Lett. 2022, 22 (6), 2461−2469.
+applications in materials science: Current situation and future
+                                                                                       (40) Schlem, R.; Bernges, T.; Li, C.; Kraft, M. A.; Minafra, N.; Zeier,
+perspectives. J. Materiomics. 2023, 9 (4), 798−816.
+                                                                                      W. G. Lattice dynamical approach for finding the lithium superionic
+  (23) Liu, H.; Yin, H.; Luo, Z.; Wang, X. Integrating chemistry
+                                                                                      conductor Li3ErI6. ACS Appl. Energy Mater. 2020, 3 (4), 3684−3691.
+knowledge in large language models via prompt engineering. Synth.
+Syst. Biotechnol. 2025, 10 (1), 23−38.
+  (24) Dai, T.; Vijayakrishnan, S.; Szczypiński, F. T.; Ayme, J.-F.;
+Simaei, E.; Fellowes, T.; Clowes, R.; Kotopanov, L.; Shields, C. E.;
+Zhou, Z.; et al. Autonomous mobile robots for exploratory synthetic
+chemistry. Nature 2024, 635 (8040), 890−897.
+  (25) Song, T.; Luo, M.; Zhang, X.; Chen, L.; Huang, Y.; Cao, J.;
+Zhu, Q.; Liu, D.; Zhang, B.; Zou, G.; et al. A multiagent-driven
+robotic ai chemist enabling autonomous chemical research on
+demand. J. Am. Chem. Soc. 2025, 147 (15), 12534−12545.
+  (26) Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; Karpukhin, V.;
+Goyal, N.; Küttler, H.; Lewis, M.; Yih, W.-t.; Rocktäschel, T.
+Retrieval-augmented generation for knowledge-intensive NLP tasks.
+Adv. Neural Inf. Process. Syst. 2020, 33, 9459−9474.
+  (27) Zhang, S.; Zhao, F.; Chang, L.-Y.; Chuang, Y.-C.; Zhang, Z.;
+Zhu, Y.; Hao, X.; Fu, J.; Chen, J.; Luo, J.; et al. Amorphous oxyhalide
+matters for achieving lithium superionic conduction. J. Am. Chem. Soc.
+2024, 146 (5), 2977−2985.
+  (28) Zeng, L.; Liang, H.; Wang, Y.; Ying, X.; Qiu, B.; Pan, J.; Zhang,
+Y.; Wen, W.; Wang, X.; Gu, Q.; et al. Quenching-induced lattice
+modifications endowing Li-rich layered cathodes with ultralow voltage
+decay and long life. Energy Environ. Sci. 2025, 18 (1), 284−299.
+  (29) Zhang, S.; Zhao, F.; Chen, J.; Fu, J.; Luo, J.; Alahakoon, S. H.;
+Chang, L.-Y.; Feng, R.; Shakouri, M.; Liang, J.; et al. A family of
+oxychloride amorphous solid electrolytes for long-cycling all-solid-
+state lithium batteries. Nat. Commun. 2023, 14 (1), 3780.
+  (30) Li, F.; Cheng, X.; Lu, G.; Yin, Y.-C.; Wu, Y.-C.; Pan, R.; Luo, J.-
+D.; Huang, F.; Feng, L.-Z.; Lu, L.-L.; et al. Amorphous chloride solid
+electrolytes with high Li-ion conductivity for stable cycling of all-solid-
+state high-nickel cathodes. J. Am. Chem. Soc. 2023, 145 (50), 27774−
+27787.
+  (31) Li, X.; Xu, Y.; Zhao, C.; Wu, D.; Wang, L.; Zheng, M.; Han, X.;
+Zhang, S.; Yue, J.; Xiao, B.; et al. The Universal Super Cation-
+Conductivity in Multiple-cation Mixed Chloride Solid-State Electro-
+lytes. Angew. Chem. 2023, 135 (48), No. e202306433.
+  (32) Culver, S. P.; Squires, A. G.; Minafra, N.; Armstrong, C. W.;
+Krauskopf, T.; Bocher, F.; Li, C.; Morgan, B. J.; Zeier, W. G. Evidence
+for a solid-electrolyte inductive effect in the superionic conductor
+Li10Ge1−xSn xP2S12. J. Am. Chem. Soc. 2020, 142 (50), 21210−21219.
+  (33) Ou, J.; Senevirathna, I.; Tatagari, V.; Saleem, A.; Segre, C.;
+Shaw, L. Boosting the ionic conductivity of amorphous oxychloride
+solid electrolytes via different degrees of amorphization. Adv. Energy
+Mater. 2025, 5 (8), 500088.
+  (34) Lee, B.; Jun, K.; Ouyang, B.; Ceder, G. Weak correlation
+between the polyanion environment and ionic conductivity in
+amorphous Li−P−S superionic conductors. Chem. Mater. 2023, 35
+(3), 891−899.
+  (35) Sun, G.; Lou, C.; Yi, B.; Jia, W.; Wei, Z.; Yao, S.; Lu, Z.; Chen,
+G.; Shen, Z.; Tang, M.; et al. Electrochemically induced crystalline-to-
+amorphization transformation in sodium samarium silicate solid
+electrolyte for long-lasting sodium metal batteries. Nat. Commun.
+2023, 14 (1), 6501.
+
+                                                                               3376                                         https://doi.org/10.1021/acsenergylett.6c00020
+                                                                                                                                     ACS Energy Lett. 2026, 11, 3369−3376
+

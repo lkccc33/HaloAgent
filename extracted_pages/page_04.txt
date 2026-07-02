@@ -1,0 +1,56 @@
+substantial performance variability but yields the highest ionic
+conductivity peak values (Figure 3e). Furthermore, structural
+state data show that amorphous materials display a
+conductivity distribution more conducive to high performance,
+whereas crystalline and mixed-phase samples are predom-
+inantly concentrated in the low-conductivity regime (Figure
+3f). To uncover the principles governing this observation,
+AutoSEE correlates these descriptors with performance,
+systematically generating statistical visualizations to identify
+the performance-governing factors (Figures 3g, S3, and S4).
+While performance variations exist between categories, the
+distribution ranges for ionic conductivity exhibit significant
+overlap and are considerably broad. This initial survey confirms
+that simple two-dimensional correlations are insufficient to
+decode the intrinsic chemical signatures that govern high
+performance within the high-dimensional feature space, thus
+necessitating a more dedicated analytical approach (i.e.,
+machine learning) to reveal deeper design rules.
+To distill latent design rules for halide SEs from the data,
+AutoSEE seamlessly calls upon its machine learning module.
+AutoSEE selects an unsupervised clustering approach primarily
+because it can automatically identify underlying patterns and
+structures within the chemical composition space without the
+need for labeled data. This selection not only highlights
+AutoSEE’s intelligence in data processing but also demon-
+strates its adaptability and efficiency in data-sparse energy
+materials research. To handle high-dimensional data, AutoSEE
+incorporates dimensionality reduction techniques such as
+Principal Component Analysis (PCA) and Uniform Manifold
+Approximation and Projection (UMAP) to compress the
+original data into a more manageable lower-dimensional
+representation (Figure 4a and Note S3). Following this,
+AutoSEE conducts a rigorous multimodel comparison to
+objectively select the optimal clustering algorithm for this data
+set (Figures S5 and S6). Among these algorithms, Hierarchical
+Density-Based Spatial Clustering of Applications with Noise
+(HDBSCAN) successfully resolves six compact, well-separated,
+and nonspherical clusters, which align with the intrinsic
+structure of the data set (Figure 4b and Figure S7). Correlating
+cluster membership with key material properties suggests that
+the material phase structure is the primary classification
+criterion. Enrichment analysis further supports this finding,
+identifying Cluster 5 as a unique family dominated by
+amorphous materials (Figure 4c). Logistic regression analysis
+Figure 3. Feature engineering and composition-structure−property relationships. (a) Feature engineering and visual analysis module by AutoSEE
+for initial data exploration. (b) Mapping prevalent cation−anion combinations in halide SEs through parallel coordinate analysis. In the plot, line
+color distinguishes between different anion systems, while line thickness corresponds to the weight of each combination. (c) Activation energy
+distribution of halide SEs with different anionic compositions. (d) Correlation between anionic composition and ionic conductivity in halide SEs.
+(e) Ionic conductivities of halide SEs by different synthesis methods. (f) Ionic conductivity of halide SEs with different phases. (g) Correlation
+between cation charge density, ionic conductivity, and material families.
+ACS Energy Letters
+http://pubs.acs.org/journal/aelccp
+Letter
+https://doi.org/10.1021/acsenergylett.6c00020
+ACS Energy Lett. 2026, 11, 3369−3376
+3372
